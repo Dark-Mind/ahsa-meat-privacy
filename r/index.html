@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>مصادر لحوم مطاعم الأحساء · Al-Ahsa Meat Sources</title><style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#F6F4EE;color:#1E2A22;text-align:center;line-height:1.7}main{max-width:480px;margin:0 auto;padding:40px 20px}h1{font-size:20px;color:#1F5E3B;margin:0 0 6px}p{margin:6px 0 18px;color:#5C6A60}a.b{display:block;margin:10px 0;padding:14px;border-radius:14px;background:#1F5E3B;color:#fff;text-decoration:none;font-weight:600}a.o{background:#fff;color:#1F5E3B;border:1px solid #D6D2C4}</style></head><body><main>
+<h1 id="name">مصادر لحوم مطاعم الأحساء</h1>
+<p>افتح المطعم في التطبيق، أو نزّل التطبيق إن لم يكن على جهازك.<br><span lang="en" dir="ltr">Open the restaurant in the app, or get the app.</span></p>
+<a class="b" id="open" href="#">افتح في التطبيق · Open in the app</a>
+<a class="b o" href="https://play.google.com/store/apps/details?id=sa.alahsa.meatsources">Google Play</a>
+<a class="b o" href="https://apps.apple.com/app/id6846121158">App Store</a>
+</main><script>
+// A shared restaurant: ?r=<name>. Opens the app on it (ahsameat://restaurant?r=…), else the store.
+(function(){
+  var q = location.search.replace(/^\?/, '');
+  var r = null;
+  q.split('&').forEach(function(p){ if (p.indexOf('r=') === 0) r = p.slice(2); });
+  if (r) { try { document.getElementById('name').textContent = decodeURIComponent(r.replace(/\+/g,' ')); } catch (e) {} }
+  var app = 'ahsameat://restaurant' + (r ? '?r=' + r : '');
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var play = 'https://play.google.com/store/apps/details?id=sa.alahsa.meatsources';
+  var store = 'https://apps.apple.com/app/id6846121158';
+  var link = android
+    ? 'intent://restaurant' + (r ? '?r=' + r : '') + '#Intent;scheme=ahsameat;package=sa.alahsa.meatsources;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
+    : app;
+  document.getElementById('open').href = link;
+  if (android) { location.href = link; }
+  else if (ios) {
+    var t = Date.now();
+    location.href = app;
+    // Still here: the app isn't installed, so the App Store.
+    setTimeout(function(){ if (!document.hidden && Date.now() - t < 2500) location.href = store; }, 1500);
+  }
+})();
+</script></body></html>
