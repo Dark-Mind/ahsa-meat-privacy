@@ -91,7 +91,7 @@ footer{text-align:center;font-size:14px;color:#5C6A60;padding:0 16px 28px}footer
     var file = e.target.files[0], pv = document.getElementById('preview'); photo = ''; pv.hidden = true; if (!file) return;
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function(){
-      var k = Math.min(1, 1600 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+      var k = Math.min(1, 2400 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
       cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
       cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
       var d = cv.toDataURL('image/jpeg', 0.8); photo = d.split(',')[1]; pv.src = d; pv.hidden = false; URL.revokeObjectURL(url);
