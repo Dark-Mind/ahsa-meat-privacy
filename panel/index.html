@@ -38,7 +38,7 @@ nav button{border:0;text-align:start;display:flex;align-items:center;gap:12px;wi
 nav button[aria-current],nav button[aria-current]:hover:not(:disabled){background:var(--pri-c);color:var(--on-pri-c);font-weight:700}
 nav svg,.tile svg{width:22px;height:22px;fill:currentColor;flex:none}nav .n{margin-inline-start:auto;font-weight:700;font-size:14px}
 nav .end{margin-top:auto;padding-top:12px}
-main{padding:26px 34px 60px;max-width:1240px;width:100%}
+main{padding:26px 34px 60px;max-width:1760px;width:100%}
 .head{display:flex;align-items:center;gap:12px;margin-bottom:20px;min-height:42px}.head h1{flex:1}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:12px 0 28px}
 .tile{display:block;text-align:start;background:var(--low);border:0;border-radius:16px;padding:18px}.tile.hot{background:var(--pri-c);color:var(--on-pri-c)}
@@ -55,19 +55,39 @@ main{padding:26px 34px 60px;max-width:1240px;width:100%}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{text-align:start;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:var(--low);font-size:14px;color:var(--mute);white-space:nowrap}
 tr:last-child td{border-bottom:0}tbody tr.go{cursor:pointer}tbody tr.go:hover{background:var(--low)}td .sub{display:block;font-size:14px;color:var(--mute)}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;padding-bottom:90px}
-.form .col{gap:16px}.sec{background:var(--low);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:16px}.sec h2{color:var(--pri)}
+/* The edit page: parts that open one at a time */
+.edit{max-width:860px;padding-bottom:90px}.edit.with{max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}.edit.with aside{order:2;position:sticky;top:20px;margin:0;max-height:calc(100vh - 120px);overflow:auto}
+.parts{display:flex;flex-direction:column;gap:12px}.part{background:var(--low);border:2px solid transparent;border-radius:20px}.part.open{border-color:var(--pri)}.part.alarm{border-color:var(--err)}
+.parthead{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;text-align:start;padding:12px 16px}.parthead b,.parthead .sum{display:block}.parthead .sum{color:var(--mute);font-size:15px;overflow-wrap:anywhere}.alarm .sum{color:var(--err)}
+.pic{width:44px;height:44px;border-radius:12px;background:var(--pri-c);color:var(--on-pri-c);display:grid;place-items:center;font-size:23px;flex:none}.pic svg{width:24px;height:24px;fill:currentColor}.open .pic{background:var(--pri);color:var(--on-pri)}
+.partbody{border-top:1px solid var(--line);margin:0 16px;padding:16px 0;display:flex;flex-direction:column;gap:18px}.before{display:flex;align-items:center;gap:10px;background:var(--high);border-radius:12px;padding:6px 14px}
+button.tonal{width:100%;background:var(--pri-c);color:var(--on-pri-c);border-color:transparent;font-weight:700}
+.tilesel{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}.tilesel.two{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tilesel button{min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:400;font-size:16px;padding:8px}.tilesel.two button{min-height:52px;text-align:start;display:flex;gap:10px;align-items:center;padding:8px 14px}
+.tilesel button[aria-pressed=true]{font-weight:700;border:2px solid var(--pri);background:var(--pri-c);color:var(--on-pri-c)}
+.tilesel .tone.s0[aria-pressed=true]{background:var(--loc);color:var(--loc-t);border-color:currentColor}.tilesel .tone.s1[aria-pressed=true]{background:var(--imp);color:var(--imp-t);border-color:currentColor}.tilesel .tone.s2[aria-pressed=true]{background:var(--mix);color:var(--mix-t);border-color:currentColor}.tilesel .tone.s3[aria-pressed=true]{background:var(--non);color:var(--non-t);border-color:currentColor}.tilesel .tone.s4[aria-pressed=true]{background:var(--unk);color:var(--unk-t);border-color:currentColor}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:8px;background:var(--unk-t)}.dot.s0{background:var(--loc-t)}.dot.s1{background:var(--imp-t)}.dot.s2{background:var(--mix-t)}.dot.s3{background:var(--non-t)}
+.cardbox{display:flex;align-items:flex-end;gap:4px;background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:4px 10px;cursor:text}.cardbox:focus-within{outline:2px solid var(--pri);outline-offset:-1px}
+.cardbox input{border:0;background:transparent;padding:6px 4px;outline:0}.cardbox svg{width:22px;height:22px;fill:currentColor;display:block}.cardbox>button{padding:9px}
+.chosen{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}.chosen:empty{display:none}.chip{display:inline-flex;align-items:center;background:var(--sec-c);color:var(--on-sec-c);border-radius:10px;padding-inline-start:12px}.chip button{border:0;min-height:36px;padding:0 11px;border-radius:10px}
+.under:empty{display:none}.under button{font-size:15px}
 .field{display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;min-width:0}.field>.lab{font-weight:700;padding:0}.req{color:var(--err)}
 .bar{position:fixed;bottom:0;inset-inline-start:250px;inset-inline-end:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 34px;display:flex;gap:14px;align-items:center;z-index:2}
 .note{background:var(--sec-c);color:var(--on-sec-c);border-radius:14px;padding:14px 18px;margin-bottom:16px;display:flex;flex-direction:column;gap:4px}
 .point{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:24px;width:min(560px,94vw);max-height:90vh}dialog::backdrop{background:#0007}
-dialog.photo{width:auto;max-width:96vw;max-height:96vh}dialog.photo img{display:block;max-width:90vw;max-height:78vh;cursor:zoom-in}dialog.photo img.big{max-width:none;max-height:none;cursor:zoom-out}
+dialog.photo{width:100vw;height:100vh;max-width:none;max-height:none;border:0;border-radius:0;background:transparent;padding:16px;overflow:auto}dialog.photo::backdrop{background:#000c}
+dialog.photo .col{min-height:100%;align-items:center;justify-content:center;width:max-content;min-width:100%}
+dialog.photo img{display:block;width:auto;height:auto;max-width:calc(100vw - 48px);max-height:calc(100vh - 110px);border-radius:12px;cursor:zoom-in}dialog.photo img.big{max-width:none;max-height:none;cursor:zoom-out}
+dialog.photo button{background:var(--card)}dialog.photo .x{position:fixed;top:16px;inset-inline-end:24px;width:46px;height:46px;padding:0;border-radius:50%;font-size:20px;z-index:1}
+.picklist{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto}.picklist button{display:flex;gap:10px;text-align:start;border-color:var(--line)}.picklist button[aria-pressed=true]{background:var(--pri-c);color:var(--on-pri-c);font-weight:700}
 #toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:12px;z-index:9;max-width:90vw}#toast:empty{display:none}
 .login{max-width:380px;margin:16vh auto 0;padding:0 20px}.check{display:flex;gap:10px;align-items:center;cursor:pointer}
 .big-num{font-size:20px}.review{max-width:760px}
-@media(max-width:1050px){.form{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
-@media(max-width:760px){#app{display:block}nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap}nav h1{display:none}nav button{width:auto}main{padding:18px 14px 60px}.bar{inset-inline-start:0;padding:12px 14px}table{display:block;overflow-x:auto}}
+@media(max-width:1180px){.edit.with{grid-template-columns:minmax(0,1fr)}.edit.with aside{order:0;position:static;max-height:none}}
+@media(max-width:1050px){.cards{grid-template-columns:1fr}}
+.nowrap{white-space:nowrap}
+@media(max-width:760px){.head{flex-wrap:wrap}.head>.grow{flex-basis:100%}#app{display:block}nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap}nav h1{display:none}nav button{width:auto}main{padding:18px 14px 60px}.bar{inset-inline-start:0;padding:12px 14px}table{display:block;overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -376,12 +396,16 @@ function draftFromReport(f, r) {
 function missing(d) {
   if (!d.name.trim()) return 'اكتب اسم المطعم';
   if (!d.category.trim()) return 'اختر الصنف';
-  if ([LOCAL, IMPORTED, MIXED].includes(d.chicken) && !d.chickenBrand.trim()) return 'اختر مورد الدجاج (الشركة المكتوبة على الكرتون)';
+  if (d.chicken === LOCAL && !d.chickenBrand.trim()) return 'اختر مورد الدجاج (الشركة المكتوبة على الكرتون)';
   if (hasOrigin(d.chicken) && !d.chickenOrigin.trim()) return 'اختر منشأ الدجاج';
   if (hasOrigin(d.meat) && !d.meatOrigin.trim()) return 'اختر منشأ اللحم';
   if ((d.chicken === MIXED || d.meat === MIXED) && !d.notes.trim()) return 'المصدر مختلط: اكتب في الملاحظات ما المحلي بالضبط وما المستورد';
   return null;
 }
+/** Whether a part of the edit page still lacks something [missing] asks for. */
+const lacks = (d, part) => part === 'INFO' ? !d.name.trim() || !d.category.trim()
+  : part === 'CHICKEN' ? (d.chicken === LOCAL && !d.chickenBrand.trim()) || (hasOrigin(d.chicken) && !d.chickenOrigin.trim())
+  : part === 'MEAT' ? hasOrigin(d.meat) && !d.meatOrigin.trim() : part === 'CHECK' ? (d.chicken === MIXED || d.meat === MIXED) && !d.notes.trim() : false;
 /** What is sent to the Sheet's script. */
 function draftJson(d) {
   const ids = googleIds(d.googleIds), o = {};
@@ -462,6 +486,7 @@ const daysAgo = n => n <= 0 ? 'اليوم' : n === 1 ? 'أمس' : n === 2 ? 'ق�
 
 // The panel's pages. Everything shown is built with text nodes (never HTML from a string): reports hold whatever people typed.
 const ICON = {
+  INFO: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z',
   HOME: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z', REPORTS: 'M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5z',
   REVIEW: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8z',
   MISSING: 'M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z',
@@ -514,6 +539,10 @@ function dialog(make, cls) {
   const d = h('dialog', { class: cls });
   const close = () => { d.close(); d.remove(); };
   d.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  // A photo or a list closes with a click outside it; one with something typed in it doesn't. The press must start outside too.
+  let from = null;
+  const outside = e => { if (cls === 'photo') return !e.target.closest('img,button'); const r = d.getBoundingClientRect(); return e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+  if (cls) { d.addEventListener('pointerdown', e => { from = outside(e); }); d.addEventListener('click', e => { if (from && outside(e)) close(); }); }
   d.append(h('div', { class: 'col' }, make(close)));
   document.body.append(d); d.showModal();
 }
@@ -687,7 +716,8 @@ async function showPhoto(row, b) {
   try {
     const p = photos[row] = photos[row] || await call({ action: 'photo', row });
     const type = /^image\/(jpeg|png)$/.test(p.type) ? p.type : 'image/jpeg';
-    dialog(close => [h('img', { src: 'data:' + type + ';base64,' + p.data, alt: 'الصورة المرفقة بالبلاغ', onclick: e => e.target.classList.toggle('big') }), h('div', null, btn('إغلاق', close))], 'photo');
+    dialog(close => [btn('✕', close, 'x', { 'aria-label': 'إغلاق الصورة', title: 'إغلاق' }),
+      h('img', { src: 'data:' + type + ';base64,' + p.data, alt: 'الصورة المرفقة بالبلاغ', title: 'اضغط للتكبير أو التصغير', onclick: e => e.target.classList.toggle('big') }), btn('إغلاق', close)], 'photo');
   } catch (e) { failed(e, () => toast('تعذّر تحميل الصورة')); }
   b.disabled = false;
 }
@@ -763,7 +793,7 @@ const PAGES = {
     if (S.review) return drawReview();
     return loadingOr(S.all, S.listError, all => {
       const due = reviewList(all), next = demandList(all), flagged = all.filter(disputed).length, links = S.inbox ? S.inbox.links : [];
-      const row = r => h('tr', { class: 'go', onclick: () => openEdit(r.name) }, h('td', null, h('button', { type: 'button', class: 'link', style: 'padding:0' }, r.name)), h('td', null, h('div', { class: 'row' }, srcBadge('دجاج', r.chicken), srcBadge('لحم', r.meat))), h('td', null, r.checked || '—'), h('td', null, r.up + ' / ' + r.down), h('td', null, r.views));
+      const row = r => h('tr', { class: 'go', onclick: () => openEdit(r.name) }, h('td', null, h('button', { type: 'button', class: 'link', style: 'padding:0' }, r.name)), h('td', null, h('div', { class: 'row' }, srcBadge('دجاج', r.chicken), srcBadge('لحم', r.meat))), h('td', { class: 'nowrap' }, r.checked || '—'), h('td', null, r.up + ' / ' + r.down), h('td', null, r.views));
       return h('div', { class: 'col' }, h('div', { class: 'card' }, h('h2', null, 'مراجعة سريعة'),
         h('p', null, due.length ? due.length + ' بحاجة لمراجعة أو عليها اعتراضات. أكّد الصحيح بضغطة، أو عدّله.' : 'لا يوجد ما يحتاج مراجعة الآن.'),
         next.length ? h('p', null, 'وبعدها ' + next.length + ' من الأكثر مشاهدة لم يُتحقق منها بعد.') : null,
@@ -803,14 +833,14 @@ const PAGES = {
   },
   RESTAURANTS() {
     const top = tabs('RESTAURANTS', ['القائمة', 'المحذوفة']);
-    if (ui.tab.RESTAURANTS) return [top, intro('المطاعم المحذوفة، الأحدث أولًا. أعد ما حُذف بالخطأ.'), loadingOr(S.data, S.dataError, d => d.deleted.length ? [h('table', null, h('thead', null, h('tr', null, ['المطعم', 'الحذف', 'المصادر', ''].map(x => h('th', null, x)))), h('tbody', null, d.deleted.slice(0, ui.limit).map(x => h('tr', null, h('td', null, h('b', null, x.name), h('span', { class: 'sub' }, x.city)), h('td', null, x.date + ' · ' + x.reason),
+    if (ui.tab.RESTAURANTS) return [top, intro('المطاعم المحذوفة، الأحدث أولًا. أعد ما حُذف بالخطأ.'), loadingOr(S.data, S.dataError, d => d.deleted.length ? [h('table', null, h('thead', null, h('tr', null, ['المطعم', 'الحذف', 'المصادر', ''].map(x => h('th', null, x)))), h('tbody', null, d.deleted.slice(0, ui.limit).map(x => h('tr', null, h('td', null, h('b', null, x.name), h('span', { class: 'sub' }, x.city)), h('td', { class: 'nowrap' }, x.date + ' · ' + x.reason),
       h('td', null, h('div', { class: 'row' }, srcBadge('دجاج', x.chicken), srcBadge('لحم', x.meat))), h('td', null, btn('استعادة', () => ask('استعادة «' + x.name + '»؟', 'يعود إلى القائمة كما كان يوم حذفه.', 'استعادة', () => act('x' + x.row, { action: 'restore', row: x.row, expect: x.name }, () => { recent = recent.filter(y => y.name !== x.name); refresh([loadList, loadData]); }, 'أُعيد «' + x.name + '» إلى القائمة')), '', { disabled: S.busy.has('x' + x.row) })))))), more(d.deleted.length)] : h('p', { class: 'mute' }, 'لا شيء هنا.'))];
     return [top, loadingOr(S.all, S.listError, all => {
       const list = all.filter(r => (!ui.status || r.status === ui.status) && matches(r, ui.query.list || '')).sort(byViews);
       return [h('div', { class: 'row', style: 'margin-bottom:14px' }, search('list', 'ابحث بالاسم أو الصنف'), segs([['', 'الكل'], [DONE, DONE], [REVIEW, REVIEW], [PENDING, PENDING]], ui.status, v => { ui.status = v; ui.limit = 100; draw(); }), h('span', { class: 'mute' }, 'العدد: ' + list.length)),
         list.length ? h('table', null, h('thead', null, h('tr', null, ['المطعم', 'الصنف', 'المصادر', 'الحالة', 'آخر تحقق', 'المشاهدات'].map(x => h('th', null, x)))), h('tbody', null, list.slice(0, ui.limit).map(r => h('tr', { class: 'go', onclick: () => openEdit(r.name) },
           h('td', null, h('button', { type: 'button', class: 'link', style: 'padding:0;text-align:start' }, r.name), h('span', { class: 'sub' }, r.nameEn)), h('td', null, r.category || '—', h('span', { class: 'sub' }, [r.type, r.city].filter(Boolean).join(' · '))),
-          h('td', null, h('div', { class: 'row' }, srcBadge('دجاج', r.chicken), srcBadge('لحم', r.meat))), h('td', null, r.status), h('td', null, r.checked || '—'), h('td', null, r.views))))) : h('p', { class: 'mute' }, 'لا يوجد مكان بهذا الاسم.'), more(list.length)];
+          h('td', null, h('div', { class: 'row' }, srcBadge('دجاج', r.chicken), srcBadge('لحم', r.meat))), h('td', null, r.status), h('td', { class: 'nowrap' }, r.checked || '—'), h('td', null, r.views))))) : h('p', { class: 'mute' }, 'لا يوجد مكان بهذا الاسم.'), more(list.length)];
     })];
   },
   COMPANIES() {
@@ -830,7 +860,7 @@ const PAGES = {
           const id = 'c' + c.row, busy = S.busy.has(id), n = c.approved + c.rejected, send = (more, done) => act(id, { action: 'contributor', row: c.row, expect: c.name, ...more }, () => { ui.open.rename = null; refresh([loadData]); }, done);
           const open = ui.open.rename && ui.open.rename.row === c.row ? ui.open.rename : null;
           return h('tr', null, h('td', null, c.rank || '—'), h('td', null, open ? h('form', { class: 'row', onsubmit: e => { e.preventDefault(); if (open.name.trim() !== c.name) send({ name: open.name.trim() }, 'تم الحفظ'); } }, h('input', { 'data-f': 'rename', 'aria-label': 'الاسم الجديد', maxlength: 40, value: open.name, oninput: e => { open.name = e.target.value; }, style: 'max-width:200px' }), h('button', { class: 'main', disabled: busy }, 'حفظ'), btn('إلغاء', () => { ui.open.rename = null; draw(); }, 'link'))
-            : [h('b', null, c.name), c.nameRejected ? h('span', { class: 'sub err' }, 'الاسم مرفوض، بانتظار اسم جديد') : null]), h('td', null, n ? Math.round(100 * c.approved / n) + '٪' : '—'), h('td', null, c.approved), h('td', null, c.rejected), h('td', null, c.pending), h('td', null, c.first), h('td', null, c.last),
+            : [h('b', null, c.name), c.nameRejected ? h('span', { class: 'sub err' }, 'الاسم مرفوض، بانتظار اسم جديد') : null]), h('td', null, n ? Math.round(100 * c.approved / n) + '٪' : '—'), h('td', null, c.approved), h('td', null, c.rejected), h('td', null, c.pending), h('td', { class: 'nowrap' }, c.first), h('td', { class: 'nowrap' }, c.last),
           h('td', null, open ? null : h('div', { class: 'row' }, btn('تغيير الاسم', () => { ui.open.rename = { row: c.row, name: c.name }; draw(); $('[data-f=rename]').focus(); }, 'link', { disabled: busy }),
             c.nameRejected ? null : btn('رفض الاسم', () => ask('رفض «' + c.name + '»؟', 'يُطلب من صاحبه اسم جديد في بلاغه القادم، ولا يُقبل هذا الاسم مرة أخرى، ويُحذف من صفحات المطاعم التي يظهر فيها. بلاغاته تبقى محسوبة له.', 'رفض الاسم', () => send({ reject: true }, 'تم الحفظ')), 'link bad', { disabled: busy }),
             btn('حذف', () => ask('حذف «' + c.name + '»؟', 'يُحذف من المساهمين ويصبح الاسم متاحًا لغيره. بلاغاته تبقى، وتُحسب له إن أرسل باسم جديد.', 'حذف', () => send({ remove: true }, 'تم الحذف')), 'link bad', { disabled: busy }))));
@@ -938,9 +968,11 @@ function suggestGoogle(r) {
 
 // ---------------------------------------------------------------- the edit page
 function setEdit(e) {
-  edit = { reports: [], applyKitchen: false, text: '', query: '', newCat: false, found: null, company: '', meatCompany: '', openAll: false, original: null, kitchen0: '', ...e };
+  edit = { reports: [], applyKitchen: false, text: '', query: '', newCat: false, found: null, company: '', meatCompany: '', country: '', original: null, kitchen0: '', ...e };
   // A draft filled in from a report or Google already differs from the Sheet: leaving it asks first.
   edit.start = e.base || JSON.stringify(edit.draft);
+  edit.saved = e.saved || JSON.parse(edit.start);
+  edit.part = firstPart(edit);
   document.querySelectorAll('dialog').forEach(d => d.remove());
   draw(); scrollTo(0, 0);
 }
@@ -966,43 +998,97 @@ async function openEdit(name, o = {}) {
 async function openReport(g) {
   if (!await fresh()) return;
   const f = primary(g), r = findRestaurant(S.all, f.restaurant);
-  setEdit({ draft: draftFromReport(f, r), original: r ? r.name : null, kitchen0: r ? r.kitchen : '', attempt: r ? r.attempt : '', reports: [f, ...g.filter(x => x !== f)] });
+  setEdit({ draft: draftFromReport(f, r), saved: r ? draftFrom(r) : null, original: r ? r.name : null, kitchen0: r ? r.kitchen : '', attempt: r ? r.attempt : '', reports: [f, ...g.filter(x => x !== f)] });
 }
 function setDraft(x) { edit.draft = typeof x === 'function' ? x(edit.draft) : { ...edit.draft, ...x }; edit.error = null; draw(); }
 const kitchens = () => { const n = {}; S.all.forEach(r => { if (r.kitchen) n[r.kitchen] = (n[r.kitchen] || 0) + 1; }); return n; };
 
+/** The parts of the edit page, as in the app: one open at a time, the rest say what they hold. */
+const EDIT_PARTS = {
+  INFO: { title: 'بيانات المطعم', icon: 'INFO', keys: ['name', 'nameEn', 'type', 'category', 'city'] },
+  CHICKEN: { title: 'الدجاج', emoji: '🍗', keys: ['chicken', 'chickenBrand', 'chickenOrigin', 'newCompanies'] },
+  MEAT: { title: 'اللحم', emoji: '🥩', keys: ['meat', 'meatBrand', 'meatOrigin'] },
+  CHECK: { title: 'التحقق', icon: 'REVIEW', keys: ['method', 'notes', 'notesEn'] },
+  LOCATION: { title: 'موقع المطعم', icon: 'LOCATIONS', keys: ['location', 'googleIds', 'googleIdsBefore', 'googleLocation', 'googleConfirmed'] },
+  KITCHEN: { title: 'المطبخ المشترك', icon: 'HOME', keys: ['kitchen'] },
+};
+const editParts = isNew => isNew ? ['INFO', 'CHICKEN', 'MEAT', 'LOCATION', 'CHECK', 'KITCHEN'] : ['CHICKEN', 'MEAT', 'CHECK', 'LOCATION', 'INFO', 'KITCHEN'];
+const partOf = (d, p) => JSON.stringify(EDIT_PARTS[p].keys.map(k => d[k]));
+function partSummary(d, p) {
+  const join = l => l.filter(x => x && x.trim()).join(' · ');
+  const source = (s, brand, origin) => !s && !brand ? '' : join([s, Sup.split(brand).join('، '), hasOrigin(s) ? Countries.display(origin) : '']);
+  if (p === 'INFO') return join([d.name, d.nameEn, d.type, d.category]);
+  if (p === 'CHICKEN') return source(d.chicken, d.chickenBrand, d.chickenOrigin);
+  if (p === 'MEAT') return source(d.meat, d.meatBrand, d.meatOrigin);
+  if (p === 'CHECK') return join([d.method, d.notes.trim().replace(/\s*\n\s*/g, ' ')]);
+  if (p === 'KITCHEN') return d.kitchen.trim();
+  const own = Loc.parse(d.location).length, google = googleIds(d.googleIds).length;
+  return join([own === 1 ? 'حُدد الموقع' : own ? 'مواقع محفوظة: ' + own : '', google ? 'أماكن مرتبطة على Google: ' + google : '']);
+}
+/** The part the page opens with: a new restaurant's name, or the first source nobody has filled in. */
+function firstPart(e) {
+  const d = e.draft, open = p => lacks(d, p) || !known(d[p.toLowerCase()]);
+  return e.original == null ? 'INFO' : open('CHICKEN') ? 'CHICKEN' : open('MEAT') ? 'MEAT' : editParts(false).find(p => lacks(d, p)) || null;
+}
+function openPart(p) {
+  settle(); edit.part = p; draw();
+  const el = p && document.querySelector('[data-part=' + p + ']');
+  if (el) { const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) scrollBy(0, r.top - 16); }
+}
+/** A meat company typed and not yet turned into a card counts as it is. */
+function settle() {
+  const n = edit.meatCompany.trim(); edit.meatCompany = '';
+  if (n && !Sup.has(edit.draft.meatBrand, n)) edit.draft = { ...edit.draft, meatBrand: Sup.toggle(edit.draft.meatBrand, n) };
+}
+
 function drawEdit() {
-  const e = edit, d = e.draft, busy = !!e.busy;
+  const e = edit, d = e.draft, busy = !!e.busy, isNew = e.original == null, order = editParts(isNew);
   const lab = (t, req) => h('span', { class: 'lab' }, t, req ? h('span', { class: 'req', title: 'مطلوب' }, ' *') : null);
-  const text = (k, label, o = {}) => h('label', { class: 'field' }, lab(label, o.req), h(o.area ? 'textarea' : 'input', { 'data-f': k, value: d[k], dir: o.ltr ? 'ltr' : null, placeholder: o.hint, list: o.list, maxlength: o.max || 200, oninput: x => { d[k] = x.target.value; e.error = null; bar(); }, onchange: o.redraw ? () => setTimeout(() => { if (edit === e) draw(); }) : null }), o.note ? h('span', { class: 'mute small' }, o.note) : null);
+  const text = (k, label, o = {}) => h('label', { class: 'field' }, lab(label, o.req), h(o.area ? 'textarea' : 'input', { 'data-f': k, value: d[k], dir: o.ltr ? 'ltr' : null, placeholder: o.hint, list: o.list, maxlength: o.max || 200, oninput: x => { edit.draft[k] = x.target.value; e.error = null; bar(); }, onchange: o.redraw ? () => setTimeout(() => { if (edit === e) draw(); }) : null }), o.note ? h('span', { class: 'mute small' }, o.note) : null);
   const group = (label, req, ...kids) => h('div', { class: 'field', role: 'group', 'aria-label': label }, lab(label, req), kids);
-  const origin = (k, quick) => {
-    const now = Countries.split(d[k]), names = uniq(now.map(x => (Countries.find(x) || { ar: x }).ar).concat(quick)).slice(0, now.length + 8);
-    return group(k === 'chickenOrigin' ? 'منشأ الدجاج' : 'منشأ اللحم', true, h('div', { class: 'seg' }, names.map(n => btn(Countries.display(n), () => setDraft({ [k]: Countries.toggle(d[k], n) }), '', { 'aria-pressed': String(Countries.split(Countries.forSheet(d[k])).includes(n)) }))),
-      h('select', { 'data-f': k, 'aria-label': 'كل البلدان', onchange: x => { if (x.target.value) setDraft({ [k]: Countries.toggle(d[k], x.target.value) }); } }, h('option', { value: '' }, 'بلد آخر…'), Countries.all.filter(c => !names.includes(c.ar)).sort((a, b) => a.ar.localeCompare(b.ar, 'ar')).map(c => h('option', { value: c.ar }, c.ar + ' ' + c.flag))),
-      now.length ? null : h('span', { class: 'mute small' }, 'بلد إنتاج الدجاج أو اللحم نفسه، لا بلد التصنيع أو التوزيع.'));
-  };
   const source = (k, v) => k === 'chicken' ? setDraft({ chicken: v, chickenBrand: Sup.keepFitting(d.chickenBrand, v) }) : setDraft({ meat: v });
-  const srcSeg = k => segs(SOURCES.map(s => [s, s]), d[k], v => source(k, v));
+  const tiles = k => h('div', { class: 'tilesel' }, SOURCES.map((s, i) => btn([d[k] === s ? '✓ ' : h('i', { class: 'dot s' + i }), s], () => source(k, s), 'tone s' + i, { 'aria-label': s, 'aria-pressed': String(d[k] === s) })));
+  const fields = {
+    INFO: () => [text('name', 'اسم المطعم', { req: true }), text('nameEn', 'الاسم بالإنجليزية (اختياري)', { ltr: true, note: 'إذا تركته فارغًا نترجم الاسم العربي تلقائيًا.' }), group('النوع', false, segs(TYPES.map(t => [t, t]), d.type, v => setDraft({ type: v }))), category(d, lab)],
+    CHICKEN: () => [group('مصدر الدجاج', false, tiles('chicken')), d.chicken !== NONE ? chickenField(d, group) : null, hasOrigin(d.chicken) ? originField(d, 'chickenOrigin', group, uniq(Companies.all.filter(c => c.kind === 'IMPORTED' && c.country).map(c => c.country))) : null],
+    MEAT: () => [group('مصدر اللحم', false, tiles('meat')), d.meat !== NONE ? meatField(d, group) : null, hasOrigin(d.meat) ? originField(d, 'meatOrigin', group, SEED.MEAT_COUNTRIES) : null],
+    CHECK: () => [group('كيف تحققت؟', false, h('div', { class: 'tilesel two' }, uniq(METHODS.concat(d.method || [])).map(m => btn([h('span', { 'aria-hidden': 'true' }, d.method === m ? '✓' : METHOD_ICON[m] || '•'), m], () => setDraft({ method: d.method === m ? '' : m }), '', { 'aria-label': m, 'aria-pressed': String(d.method === m) })))),
+      text('notes', 'ملاحظات', { area: true, req: d.chicken === MIXED || d.meat === MIXED, max: 1000, note: 'بالعربية فقط، وتُترجم تلقائيًا عند الحفظ.' }),
+      isNew ? null : h('div', null, attemptLine(e.attempt), btn('رفضوا الإفصاح', refused, '', { title: 'تُسجَّل الزيارة بتاريخ اليوم وتبقى المصادر والحالة كما هي' }))],
+    LOCATION: () => locations(d),
+    KITCHEN: () => [h('datalist', { id: 'kitchens' }, Object.keys(kitchens()).map(k => h('option', { value: k }))), text('kitchen', 'اسم المطبخ', { list: 'kitchens', max: 100, redraw: true, note: 'للعلامات التي تُطبخ في مطبخ واحد، اكتب الاسم نفسه لها كلها.' }), kitchenApply(d)],
+  };
+  const part = (p, i) => {
+    const x = EDIT_PARTS[p], open = e.part === p, lacking = lacks(d, p), alarm = e.missing && lacking, sum = partSummary(d, p), changed = !isNew && partOf(d, p) !== partOf(e.saved, p);
+    const next = isNew ? order[i + 1] : order.slice(i + 1).concat(order.slice(0, i)).find(q => lacks(d, q));
+    return h('section', { class: 'part' + (open ? ' open' : '') + (alarm ? ' alarm' : ''), 'data-part': p },
+      h('button', { type: 'button', class: 'parthead', 'aria-expanded': String(open), 'aria-label': x.title + (sum ? ': ' + sum : ''), onclick: () => openPart(open ? null : p) },
+        h('span', { class: 'pic', 'aria-hidden': 'true' }, x.emoji || icon(x.icon)),
+        h('span', { class: 'grow' }, h('b', null, x.title, lacking || p === 'INFO' ? h('span', { class: 'req' }, ' *') : null), open ? null : h('span', { class: 'sum' }, sum || (lacking || p === 'CHICKEN' || p === 'MEAT' ? 'لم يُحدد بعد' : 'اختياري'))),
+        changed ? h('span', { class: 'pill warn' }, 'معدّل') : null, !open && !lacking && sum ? h('span', { class: 'ok', 'aria-hidden': 'true' }, '✓') : null, h('span', { class: 'mute', 'aria-hidden': 'true' }, open ? '▲' : '▼')),
+      open ? h('div', { class: 'partbody' }, fields[p](),
+        changed ? h('div', { class: 'before' }, h('span', { class: 'grow small mute' }, 'قبل التعديل: ' + (partSummary(e.saved, p) || 'لم يُحدد بعد')), btn('↺ تراجع', () => {
+          if (p === 'LOCATION') { e.text = ''; e.locError = null; e.found = null; }
+          if (p === 'INFO') e.newCat = false;
+          e.company = ''; e.askKind = false; e.meatCompany = ''; setDraft(Object.fromEntries(x.keys.map(k => [k, e.saved[k]])));
+        }, 'link')) : null,
+        h('div', null, btn(next ? 'التالي: ' + EDIT_PARTS[next].title : 'تم', () => openPart(next || null), 'tonal'))) : null);
+  };
   return [
-    h('div', { class: 'head' }, h('h1', null, e.original == null ? 'إضافة مطعم' : 'تعديل: ' + e.original), e.original != null ? [btn('اطلب التأكيد من المطعم', x => askRestaurant(e.original, x.currentTarget), 'link'), btn('سجل التعديلات', () => showHistory(e.original), 'link'), btn('حذف المطعم', () => deleteDialog(e.original, e.reports[0]), 'link bad', { disabled: busy })] : null),
-    e.reports.length ? h('div', { class: 'note' }, e.reports.map(f => [h('b', null, f.type + (f.reporter ? ' · من: ' + f.reporter : '')), reportBody({ ...f, reporter: '' })]), h('p', { class: 'small' }, 'طبّقنا المقترح على الحقول أدناه. راجعها قبل الحفظ.')) : null,
-    h('fieldset', { class: 'form field', style: 'display:grid', disabled: busy },
-      h('div', { class: 'col' },
-        h('section', { class: 'sec' }, h('h2', null, 'المطعم'), text('name', 'اسم المطعم', { req: true }), text('nameEn', 'الاسم بالإنجليزية (اختياري)', { ltr: true, note: 'إذا تركته فارغًا نترجم الاسم العربي تلقائيًا.' }), group('النوع', false, segs(TYPES.map(t => [t, t]), d.type, v => setDraft({ type: v }))), category(d, lab)),
-        h('section', { class: 'sec' }, h('h2', null, 'الموقع'), locations(d)),
-        h('section', { class: 'sec' }, h('h2', null, 'المطبخ المشترك (اختياري)'), h('datalist', { id: 'kitchens' }, Object.keys(kitchens()).map(k => h('option', { value: k }))), text('kitchen', 'اسم المطبخ', { list: 'kitchens', max: 100, redraw: true, note: 'للعلامات التي تُطبخ في مطبخ واحد، اكتب الاسم نفسه لها كلها.' }), kitchenApply(d))),
-      h('div', { class: 'col' },
-        h('section', { class: 'sec' }, h('h2', null, 'الدجاج'), group('مصدر الدجاج', false, srcSeg('chicken')), hasOrigin(d.chicken) ? origin('chickenOrigin', uniq(Companies.all.filter(c => c.kind === 'IMPORTED' && c.country).map(c => c.country)).slice(0, 8)) : null, d.chicken !== NONE ? chickenBrands(d, group) : null),
-        h('section', { class: 'sec' }, h('h2', null, 'اللحم'), group('مصدر اللحم', false, srcSeg('meat')), hasOrigin(d.meat) ? origin('meatOrigin', SEED.MEAT_COUNTRIES) : null, d.meat !== NONE ? meatBrands(d, group) : null),
-        h('section', { class: 'sec' }, h('h2', null, 'التحقق'), h('label', { class: 'field' }, lab('كيف تحققت؟'), h('select', { 'data-f': 'method', onchange: x => setDraft({ method: x.target.value }) }, h('option', { value: '' }, 'اختر الطريقة'), uniq(METHODS.concat(d.method || [])).map(m => h('option', { value: m, selected: m === d.method }, m)))),
-          text('notes', 'ملاحظات', { area: true, req: d.chicken === MIXED || d.meat === MIXED, max: 1000, note: 'بالعربية فقط، وتُترجم تلقائيًا عند الحفظ.' }),
-          e.original != null ? h('div', null, attemptLine(e.attempt), btn('رفضوا الإفصاح', refused, '', { title: 'تُسجَّل الزيارة بتاريخ اليوم وتبقى المصادر والحالة كما هي' })) : null))),
+    h('div', { class: 'head' }, h('div', { class: 'grow col', style: 'gap:8px' }, h('h1', null, isNew ? 'إضافة مطعم' : d.name || e.original),
+      isNew ? null : h('div', { class: 'row', style: 'gap:6px' }, [d.type, d.category].filter(Boolean).map(t => h('span', { class: 'pill' }, t)), d.chicken ? srcBadge('دجاج', d.chicken) : null, d.meat ? srcBadge('لحم', d.meat) : null)),
+    isNew ? null : [btn('اطلب التأكيد من المطعم', x => askRestaurant(e.original, x.currentTarget), 'link'), btn('سجل التعديلات', () => showHistory(e.original), 'link'), btn('حذف المطعم', () => deleteDialog(e.original, e.reports[0]), 'link bad', { disabled: busy })]),
+    h('div', { class: 'edit' + (e.reports.length ? ' with' : '') },
+      e.reports.length ? h('aside', { class: 'note' }, e.reports.map(f => [h('b', null, f.type + (f.reporter ? ' · من: ' + f.reporter : '')), reportBody({ ...f, reporter: '' })]), h('p', { class: 'small' }, 'طبّقنا المقترح على الحقول. راجعها قبل الحفظ.')) : null,
+      h('fieldset', { class: 'field parts', disabled: busy }, order.map(part))),
     h('div', { class: 'bar' }, h('div', { class: 'grow', id: 'bar', role: 'status' }, barText()), btn('إلغاء', () => leave(draw), '', { disabled: busy }), btn(busy ? 'جارٍ الحفظ…' : e.reports.length ? 'حفظ واعتماد' : 'حفظ في الجدول', saveEdit, 'main', { id: 'save', disabled: busy })),
   ];
 }
+const METHOD_ICON = Object.fromEntries(METHODS.map((m, i) => [m, ['📞', '📍', '🧾', '✅', '👤', '✉️'][i]]));
 function barText() {
   if (edit.error) return h('span', { class: 'err' }, edit.error);
+  const left = editParts(edit.original == null).filter(p => lacks(edit.draft, p));
+  if (left.length) return h('span', { class: edit.missing ? 'err' : 'mute' }, 'بقي: ' + left.map(p => EDIT_PARTS[p].title).join('، '));
   const c = !known(edit.draft.chicken), m = !known(edit.draft.meat);
   return c || m ? h('span', { class: 'mute' }, 'ستبقى الحالة «بانتظار التحقق»: ' + (c && m ? 'مصدر الدجاج واللحم' : c ? 'مصدر الدجاج' : 'مصدر اللحم') + ' غير محدد.') : '';
 }
@@ -1017,30 +1103,93 @@ function kitchenApply(d) {
   const k = d.kitchen.trim(), n = (kitchens()[k] || 0) - (k && edit.kitchen0 === k ? 1 : 0);
   return k && n > 0 ? h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: edit.applyKitchen, onchange: e => { edit.applyKitchen = e.target.checked; } }), 'طبّق المصادر نفسها على العلامات الأخرى من هذا المطبخ (' + n + ')') : null;
 }
+let pressed = false;
+addEventListener('pointerdown', () => { pressed = true; }, true);
+['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { pressed = false; }, true));
+/** Runs once the mouse is let go: what is being pressed must not move away before that. */
+const afterPress = f => { if (pressed) addEventListener('pointerup', () => setTimeout(f, 0), { once: true }); else f(); };
+/**
+ * A box holding what is already chosen as cards, each with an (x). The line after them is for typing another,
+ * suggestions show while it is in use, and the search icon opens the whole list.
+ * o: id, label, hint, more, cards() -> [[name, text]], remove(name), typed (its key in edit), suggest(q) -> [[text, run]], enter(q), all().
+ */
+function cardBox(o) {
+  const cards = h('div', { class: 'chosen' }), under = h('div', { class: 'seg under' });
+  const input = h('input', { 'data-f': o.id, maxlength: 60, autocomplete: 'off', 'aria-label': o.label, value: edit[o.typed] || '',
+    oninput: () => { edit[o.typed] = input.value; edit.askKind = false; edit.error = null; if (/[،,؛;]/.test(input.value)) { const q = input.value.replace(/[،,؛;]/g, ' ').trim(); edit[o.typed] = q; input.value = q; if (q) { o.enter(q); return; } } show(); },
+    onfocus: () => show(), onblur: () => { if (!edit) return; if (o.blur) o.blur(); afterPress(() => { if (document.activeElement !== input) under.replaceChildren(); if (edit) fill(); }); },
+    onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); if (input.value.trim()) o.enter(input.value.trim()); } else if (e.key === 'Backspace' && !input.value && o.cards().length) o.remove(o.cards().pop()[0]); } });
+  const fill = () => {
+    const list = o.cards();
+    cards.replaceChildren(...list.map(([n, t]) => h('span', { class: 'chip' }, t, h('button', { type: 'button', 'aria-label': 'إزالة ' + n, onclick: () => o.remove(n) }, '✕'))));
+    input.placeholder = list.length ? o.more : o.hint; input.value = edit[o.typed] || '';
+  };
+  // Pressing a suggestion must not take the focus first: the box would close under the mouse.
+  const show = () => under.replaceChildren(...o.suggest(input.value.trim()).map(([t, run]) => btn(t, run, '', { onmousedown: e => e.preventDefault() })));
+  fill();
+  return [h('div', { class: 'cardbox', onclick: e => { if (e.target.tagName !== 'BUTTON' && !e.target.closest('button')) input.focus(); } }, h('div', { class: 'grow' }, cards, input), h('button', { type: 'button', class: 'link', 'aria-label': 'عرض القائمة: ' + o.label, title: 'عرض القائمة', onclick: o.all }, icon('MISSING'))), under];
+}
+/** The whole list, several can be ticked. o: title, names(q), has(n), text(n), toggle(n), add(q) for a name that isn't there. */
+function pickDialog(o) {
+  dialog(close => {
+    const list = h('div', { class: 'picklist' }), q = h('input', { type: 'search', 'aria-label': o.title, placeholder: 'ابحث', oninput: () => fill() });
+    const fill = () => {
+      const t = q.value.trim(), names = o.names(t);
+      list.replaceChildren(...names.map(n => btn([h('span', { class: 'grow' }, o.text(n)), o.has(n) ? '✓' : ''], () => { o.toggle(n); fill(); }, '', { 'aria-pressed': String(o.has(n)) })), ...(o.add && t && !names.some(n => compKey(n) === compKey(t)) ? [btn('+ إضافة «' + t + '»', () => { if (o.add(t)) close(); else { q.value = ''; fill(); } }, 'link')] : []));
+    };
+    fill();
+    return [h('h2', null, o.title), q, list, h('div', null, btn('تم', close, 'main'))];
+  }, 'light');
+}
 const usedBrands = k => { const n = {}; S.all.forEach(r => Sup.split(r[k]).forEach(b => { const x = k === 'chickenBrand' ? Sup.same(b) === compKey(b) ? b : Sup.same(b) : b; n[x] = (n[x] || 0) + 1; })); return Object.keys(n).sort((a, b) => n[b] - n[a]); };
 const companyFrom = c => !c ? '' : c.kind === 'LOCAL' ? Countries.flags ? ' 🇸🇦' : ' (محلي)' : !c.country ? '' : Countries.flags ? ' ' + ((Countries.find(c.country) || {}).flag || '') : ' (' + c.country + ')';
-function brandChips(d, k, names, toggle) { return h('div', { class: 'seg' }, uniq(Sup.split(d[k]).concat(names.filter(n => !Sup.has(d[k], n)))).map(n => { const c = k === 'chickenBrand' && Companies.find(n); return btn(n + companyFrom(c), () => toggle(n), '', { 'aria-pressed': String(Sup.has(d[k], n)) }); })); }
-function chickenBrands(d, group) {
-  const fit = Companies.all.filter(c => Companies.fits(c, d.chicken)).map(c => c.ar), first = uniq(SEED.FEATURED.concat(usedBrands('chickenBrand'))).filter(n => fit.includes(n)).slice(0, 12);
-  const toggle = n => setDraft(x => withChickenBrands(x, Sup.toggle(x.chickenBrand, n))), typed = edit.company.trim(), unknown = edit.askKind && typed && !Companies.find(typed);
-  const add = () => { const n = edit.company.trim(); if (!n) return; const c = Companies.find(n); if (!c) { edit.askKind = true; draw(); return; } edit.company = ''; if (!Sup.has(edit.draft.chickenBrand, c.ar)) toggle(c.ar); else draw(); };
+const companyText = n => n + companyFrom(Companies.find(n));
+const holds = (c, q) => !q || [c.ar, c.en, ...c.aliases].some(n => compKey(n).includes(compKey(q)));
+function chickenField(d, group) {
+  const fit = Companies.all.filter(c => Companies.fits(c, d.chicken)), names = fit.map(c => c.ar), typed = edit.company.trim(), unknown = edit.askKind && typed && !Companies.find(typed);
+  const first = uniq(usedBrands('chickenBrand').concat(SEED.FEATURED)).filter(n => names.includes(n));
+  const toggle = n => { edit.company = ''; edit.askKind = false; setDraft(x => withChickenBrands(x, Sup.toggle(x.chickenBrand, n))); };
+  const enter = q => { const c = Companies.find(q); if (c) { if (Sup.has(edit.draft.chickenBrand, c.ar)) { edit.company = ''; draw(); } else toggle(c.ar); } else { edit.company = q; edit.askKind = true; draw(); } };
   const addNew = source => {
     const name = typed.slice(0, 60);
     Companies.all.push({ ar: name, en: name, kind: Companies.kind(source), country: '', aliases: [] }); Companies.index();
     edit.company = ''; edit.askKind = false;
     setDraft(x => withChickenBrands({ ...x, newCompanies: x.newCompanies.filter(c => c.name !== name).concat({ name, source, country: '' }) }, Sup.toggle(x.chickenBrand, name)));
   };
-  return group('مورد الدجاج', [LOCAL, IMPORTED, MIXED].includes(d.chicken), brandChips(d, 'chickenBrand', edit.openAll ? first.concat(fit) : first, toggle),
-    h('div', null, btn(edit.openAll ? 'عرض أقل' : 'كل الشركات (' + fit.length + ')', () => { edit.openAll = !edit.openAll; draw(); }, 'link')),
-    h('datalist', { id: 'companies' }, fit.map(n => h('option', { value: n }))),
-    h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('input', { 'data-f': 'company', list: 'companies', maxlength: 60, 'aria-label': 'اسم شركة', placeholder: 'ابحث أو اكتب اسم شركة لإضافتها', value: edit.company, oninput: e => { edit.company = e.target.value; edit.askKind = false; }, onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); add(); } } }), btn('إضافة', add)),
-    unknown ? h('div', { class: 'point' }, h('p', null, '«' + typed + '» ليست في قائمة الشركات. من أين دجاجها؟'), h('div', { class: 'seg' }, [['محلي', LOCAL], ['مستورد', IMPORTED], ['حسب المنتج', 'يختلف حسب المنتج'], ['لا أعرف بعد', '']].map(([l, v]) => btn(l, () => addNew(v)))), h('p', { class: 'mute small' }, 'تُضاف إلى قائمة الشركات عند الحفظ.')) : null);
+  // An imported company nobody knows the name of: its country is enough.
+  const need = d.chicken === LOCAL;
+  return group(need ? 'مورد الدجاج' : 'مورد الدجاج (اختياري)', need, cardBox({
+    id: 'company', typed: 'company', label: 'اسم شركة الدجاج', hint: 'ابحث أو اكتب اسم شركة لإضافتها', more: 'أضف شركة أخرى',
+    cards: () => Sup.split(edit.draft.chickenBrand).map(n => [n, companyText(n)]), remove: toggle, enter,
+    suggest: q => (q ? fit.filter(c => holds(c, q)).map(c => c.ar) : first).filter(n => !Sup.has(edit.draft.chickenBrand, n)).slice(0, 8).map(n => [companyText(n), () => toggle(n)]).concat(q && !Companies.find(q) ? [['+ إضافة «' + q + '»', () => enter(q)]] : []),
+    all: () => pickDialog({ title: 'كل الشركات', names: q => fit.filter(c => holds(c, q)).map(c => c.ar), has: n => Sup.has(edit.draft.chickenBrand, n), text: companyText, toggle, add: q => { enter(q); return true; } }),
+  }), unknown ? h('div', { class: 'point' }, h('p', null, '«' + typed + '» ليست في قائمة الشركات. من أين دجاجها؟'), h('div', { class: 'seg' }, [['محلي', LOCAL], ['مستورد', IMPORTED], ['حسب المنتج', 'يختلف حسب المنتج'], ['لا أعرف بعد', '']].map(([l, v]) => btn(l, () => addNew(v)))), h('p', { class: 'mute small' }, 'تُضاف إلى قائمة الشركات عند الحفظ.')) : null,
+  need || !hasOrigin(d.chicken) ? null : h('span', { class: 'mute small' }, 'إذا لم تعرف اسم الشركة فاكتفِ ببلد المنشأ.'));
 }
-function meatBrands(d, group) {
-  const toggle = n => setDraft(x => ({ ...x, meatBrand: Sup.toggle(x.meatBrand, n) }));
-  const add = () => { const n = edit.meatCompany.trim(); if (!n) return; edit.meatCompany = ''; if (!Sup.has(edit.draft.meatBrand, n)) toggle(n); else draw(); };
-  return group('مورد اللحم (اختياري)', false, brandChips(d, 'meatBrand', uniq(usedBrands('meatBrand').concat(SEED.MEAT_BRANDS)).slice(0, 12), toggle),
-    h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('input', { 'data-f': 'meatCompany', maxlength: 60, 'aria-label': 'اسم مورد اللحم', placeholder: 'مورد آخر', value: edit.meatCompany, oninput: e => { edit.meatCompany = e.target.value; }, onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); add(); } } }), btn('إضافة', add)));
+function meatField(d, group) {
+  const used = uniq(usedBrands('meatBrand').concat(SEED.MEAT_BRANDS));
+  const toggle = n => { edit.meatCompany = ''; setDraft(x => ({ ...x, meatBrand: Sup.toggle(x.meatBrand, n) })); };
+  const enter = n => { if (Sup.has(edit.draft.meatBrand, n)) { edit.meatCompany = ''; draw(); } else toggle(n); };
+  const match = q => used.filter(n => !q || compKey(n).includes(compKey(q)));
+  return group('مورد اللحم (اختياري)', false, cardBox({
+    id: 'meatCompany', typed: 'meatCompany', label: 'اسم مورد اللحم', hint: 'ابحث أو اكتب اسم شركة لإضافتها', more: 'أضف شركة أخرى',
+    cards: () => Sup.split(edit.draft.meatBrand).map(n => [n, companyText(n)]), remove: toggle, enter, blur: settle,
+    suggest: q => match(q).filter(n => !Sup.has(edit.draft.meatBrand, n)).slice(0, 8).map(n => [companyText(n), () => toggle(n)]),
+    all: () => pickDialog({ title: 'كل الشركات', names: q => uniq(Sup.split(edit.draft.meatBrand).filter(n => !q || compKey(n).includes(compKey(q))).concat(match(q))), has: n => Sup.has(edit.draft.meatBrand, n), text: companyText, toggle, add: q => { enter(q); } }),
+  }));
+}
+/** Countries as cards, several allowed: a known company fills its own in, and one can be chosen without a company. */
+function originField(d, k, group, quick) {
+  const now = () => Countries.split(Countries.forSheet(edit.draft[k])), sorted = Countries.all.slice().sort((a, b) => a.ar.localeCompare(b.ar, 'ar'));
+  const toggle = n => { edit.country = ''; setDraft(x => ({ ...x, [k]: Countries.toggle(x[k], n) })); };
+  const match = q => sorted.filter(c => !q || [c.ar, c.en].some(n => normalize(n).includes(normalize(q)))).map(c => c.ar);
+  const enter = q => { const c = Countries.find(q) || (match(q).length === 1 ? { ar: match(q)[0] } : null); if (!c) { toast('اختر البلد من القائمة'); return; } if (now().includes(c.ar)) { edit.country = ''; draw(); } else toggle(c.ar); };
+  return group(k === 'chickenOrigin' ? 'منشأ الدجاج' : 'منشأ اللحم', true, cardBox({
+    id: k, typed: 'country', label: k === 'chickenOrigin' ? 'بلد منشأ الدجاج' : 'بلد منشأ اللحم', hint: 'ابحث عن بلد', more: 'أضف بلدًا آخر',
+    cards: () => now().map(n => [n, Countries.display(n)]), remove: toggle, enter, blur: () => { edit.country = ''; },
+    suggest: q => (q ? match(q) : quick).filter(n => !now().includes(n)).slice(0, 8).map(n => [Countries.display(n), () => toggle(n)]),
+    all: () => pickDialog({ title: 'كل البلدان', names: match, has: n => now().includes(n), text: n => Countries.display(n), toggle }),
+  }), now().length ? null : h('span', { class: 'mute small' }, 'بلد إنتاج الدجاج أو اللحم نفسه، لا بلد التصنيع أو التوزيع.'));
 }
 function locations(d) {
   const e = edit, points = Loc.parse(d.location), places = draftPlaces(d), b = draftBranches(d), google = points.length ? [] : places.filter(g => g.at), linked = googleIds(d.googleIds);
@@ -1083,11 +1232,12 @@ async function saveEdit() {
   if (!e || e.busy) return;
   if (e.text.trim()) {
     const p = pointFrom(e.text);
-    if (!p || !inAhsa(p) || Loc.parse(e.draft.location).length) { e.error = 'كتبت موقعًا ولم تضفه بعد. اضغط زر الإضافة تحته، أو امسحه.'; draw(); return; }
+    if (!p || !inAhsa(p) || Loc.parse(e.draft.location).length) { e.error = 'كتبت موقعًا ولم تضفه بعد. اضغط زر الإضافة تحته، أو امسحه.'; e.part = 'LOCATION'; draw(); return; }
     e.draft = { ...e.draft, location: Loc.add(e.draft.location, p) }; e.text = '';
   }
-  e.error = e.company.trim() || e.meatCompany.trim() ? 'كتبت اسم مورد ولم تضفه بعد. اضغط «إضافة» بجانبه، أو امسحه.' : missing(e.draft);
-  if (e.error) { draw(); return; }
+  settle();
+  e.error = e.company.trim() ? 'كتبت اسم شركة ولم تضفها بعد. اختر من الاقتراحات أو اضغط Enter، أو امسحها.' : missing(e.draft);
+  if (e.error) { e.missing = true; const at = e.company.trim() ? 'CHICKEN' : editParts(e.original == null).find(p => lacks(e.draft, p)); if (e.part !== at) openPart(at); else draw(); return; }
   e.busy = true; draw();
   const body = saveBody(e, e.via), sent = body.restaurant;
   try {
