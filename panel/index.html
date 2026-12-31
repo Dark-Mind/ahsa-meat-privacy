@@ -328,6 +328,23 @@ function withChickenBrands(d, value) {
   return { ...d, chickenBrand: names, chicken: source, chickenOrigin: Countries.forSheet(byHand.concat(from(now)).join('، ')) };
 }
 
+/** Where the known importers among these companies get theirs. */
+const importersCountries = brands => uniq(Sup.split(brands).map(Companies.find).filter(c => c && c.kind === 'IMPORTED').flatMap(c => Countries.split(c.country)));
+/**
+ * A meat company known to import fills in its country, and "imported" when the source isn't known yet; taken out, it
+ * takes its country along. Countries chosen by hand stay. Saudi companies say nothing about the meat (as in the app).
+ */
+function withMeatBrands(d, value) {
+  const was = importersCountries(d.meatBrand), now = importersCountries(value), out = { ...d, meatBrand: value };
+  if (was.join() === now.join()) return out;
+  const source = (!known(d.meat) || d.meat === DONT_KNOW) && now.length ? IMPORTED : d.meat;
+  if (!hasOrigin(source)) return out;
+  const kept = Countries.split(Countries.forSheet(d.meatOrigin)).filter(c => !was.includes(c) || now.includes(c));
+  return { ...out, meat: source, meatOrigin: Countries.forSheet(kept.concat(now.filter(c => !was.includes(c))).join('، ')) };
+}
+/** The meat's source chosen by hand: an importer chosen earlier fills the country in when there is none. */
+const withMeat = (d, v) => ({ ...d, meat: v, meatOrigin: hasOrigin(v) && !d.meatOrigin.trim() ? Countries.forSheet(importersCountries(d.meatBrand).join('، ')) : d.meatOrigin });
+
 // ---------------------------------------------------------------- the edit form
 const DRAFT = ['name', 'city', 'chicken', 'meat', 'category', 'notes', 'nameEn', 'notesEn', 'type', 'chickenOrigin', 'meatOrigin', 'method',
   'chickenBrand', 'meatBrand', 'kitchen', 'location', 'googleIds', 'googleLocation', 'googleConfirmed'];
@@ -1038,7 +1055,8 @@ function openPart(p) {
 /** A meat company typed and not yet turned into a card counts as it is. */
 function settle() {
   const n = edit.meatCompany.trim(); edit.meatCompany = '';
-  if (n && !Sup.has(edit.draft.meatBrand, n)) edit.draft = { ...edit.draft, meatBrand: Sup.toggle(edit.draft.meatBrand, n) };
+  if (n && !Sup.has(edit.draft.meatBrand, n)) { edit.draft = withMeatBrands(edit.draft, Sup.toggle(edit.draft.meatBrand, n)); return true; }
+  return false;
 }
 
 function drawEdit() {
@@ -1046,7 +1064,7 @@ function drawEdit() {
   const lab = (t, req) => h('span', { class: 'lab' }, t, req ? h('span', { class: 'req', title: 'مطلوب' }, ' *') : null);
   const text = (k, label, o = {}) => h('label', { class: 'field' }, lab(label, o.req), h(o.area ? 'textarea' : 'input', { 'data-f': k, value: d[k], dir: o.ltr ? 'ltr' : null, placeholder: o.hint, list: o.list, maxlength: o.max || 200, oninput: x => { edit.draft[k] = x.target.value; e.error = null; bar(); }, onchange: o.redraw ? () => setTimeout(() => { if (edit === e) draw(); }) : null }), o.note ? h('span', { class: 'mute small' }, o.note) : null);
   const group = (label, req, ...kids) => h('div', { class: 'field', role: 'group', 'aria-label': label }, lab(label, req), kids);
-  const source = (k, v) => k === 'chicken' ? setDraft({ chicken: v, chickenBrand: Sup.keepFitting(d.chickenBrand, v) }) : setDraft({ meat: v });
+  const source = (k, v) => k === 'chicken' ? setDraft({ chicken: v, chickenBrand: Sup.keepFitting(d.chickenBrand, v) }) : setDraft(x => withMeat(x, v));
   const tiles = k => h('div', { class: 'tilesel' }, SOURCES.map((s, i) => btn([d[k] === s ? '✓ ' : h('i', { class: 'dot s' + i }), s], () => source(k, s), 'tone s' + i, { 'aria-label': s, 'aria-pressed': String(d[k] === s) })));
   const fields = {
     INFO: () => [text('name', 'اسم المطعم', { req: true }), text('nameEn', 'الاسم بالإنجليزية (اختياري)', { ltr: true, note: 'إذا تركته فارغًا نترجم الاسم العربي تلقائيًا.' }), group('النوع', false, segs(TYPES.map(t => [t, t]), d.type, v => setDraft({ type: v }))), category(d, lab)],
@@ -1117,7 +1135,7 @@ function cardBox(o) {
   const cards = h('div', { class: 'chosen' }), under = h('div', { class: 'seg under' });
   const input = h('input', { 'data-f': o.id, maxlength: 60, autocomplete: 'off', 'aria-label': o.label, value: edit[o.typed] || '',
     oninput: () => { edit[o.typed] = input.value; edit.askKind = false; edit.error = null; if (/[،,؛;]/.test(input.value)) { const q = input.value.replace(/[،,؛;]/g, ' ').trim(); edit[o.typed] = q; input.value = q; if (q) { o.enter(q); return; } } show(); },
-    onfocus: () => show(), onblur: () => { if (!edit) return; if (o.blur) o.blur(); afterPress(() => { if (document.activeElement !== input) under.replaceChildren(); if (edit) fill(); }); },
+    onfocus: () => show(), onblur: () => { if (!edit) return; const e = edit, changed = o.blur && o.blur(); afterPress(() => { if (changed) { if (edit === e) draw(); return; } if (document.activeElement !== input) under.replaceChildren(); if (edit) fill(); }); },
     onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); if (input.value.trim()) o.enter(input.value.trim()); } else if (e.key === 'Backspace' && !input.value && o.cards().length) o.remove(o.cards().pop()[0]); } });
   const fill = () => {
     const list = o.cards();
@@ -1164,17 +1182,18 @@ function chickenField(d, group) {
     suggest: q => (q ? fit.filter(c => holds(c, q)).map(c => c.ar) : first).filter(n => !Sup.has(edit.draft.chickenBrand, n)).slice(0, 8).map(n => [companyText(n), () => toggle(n)]).concat(q && !Companies.find(q) ? [['+ إضافة «' + q + '»', () => enter(q)]] : []),
     all: () => pickDialog({ title: 'كل الشركات', names: q => fit.filter(c => holds(c, q)).map(c => c.ar), has: n => Sup.has(edit.draft.chickenBrand, n), text: companyText, toggle, add: q => { enter(q); return true; } }),
   }), unknown ? h('div', { class: 'point' }, h('p', null, '«' + typed + '» ليست في قائمة الشركات. من أين دجاجها؟'), h('div', { class: 'seg' }, [['محلي', LOCAL], ['مستورد', IMPORTED], ['حسب المنتج', 'يختلف حسب المنتج'], ['لا أعرف بعد', '']].map(([l, v]) => btn(l, () => addNew(v)))), h('p', { class: 'mute small' }, 'تُضاف إلى قائمة الشركات عند الحفظ.')) : null,
-  need || !hasOrigin(d.chicken) ? null : h('span', { class: 'mute small' }, 'إذا لم تعرف اسم الشركة فاكتفِ ببلد المنشأ.'));
+  !hasOrigin(d.chicken) || d.chickenBrand.trim() ? null : h('span', { class: 'mute small' }, 'لا تعرف الشركة؟ يكفي أن تختار بلد المنشأ.'));
 }
 function meatField(d, group) {
   const used = uniq(usedBrands('meatBrand').concat(SEED.MEAT_BRANDS));
-  const toggle = n => { edit.meatCompany = ''; setDraft(x => ({ ...x, meatBrand: Sup.toggle(x.meatBrand, n) })); };
+  const toggle = n => { edit.meatCompany = ''; setDraft(x => withMeatBrands(x, Sup.toggle(x.meatBrand, n))); };
   const enter = n => { if (Sup.has(edit.draft.meatBrand, n)) { edit.meatCompany = ''; draw(); } else toggle(n); };
   const match = q => used.filter(n => !q || compKey(n).includes(compKey(q)));
   return group('مورد اللحم (اختياري)', false, cardBox({
     id: 'meatCompany', typed: 'meatCompany', label: 'اسم مورد اللحم', hint: 'ابحث أو اكتب اسم شركة لإضافتها', more: 'أضف شركة أخرى',
     cards: () => Sup.split(edit.draft.meatBrand).map(n => [n, companyText(n)]), remove: toggle, enter, blur: settle,
-    suggest: q => match(q).filter(n => !Sup.has(edit.draft.meatBrand, n)).slice(0, 8).map(n => [companyText(n), () => toggle(n)]),
+    // The importers we know can be found too, as they fill in their country.
+    suggest: q => uniq(match(q).concat(q.length < 2 ? [] : Companies.all.filter(c => c.kind === 'IMPORTED' && holds(c, q)).map(c => c.ar))).filter(n => !Sup.has(edit.draft.meatBrand, n)).slice(0, 8).map(n => [companyText(n), () => toggle(n)]),
     all: () => pickDialog({ title: 'كل الشركات', names: q => uniq(Sup.split(edit.draft.meatBrand).filter(n => !q || compKey(n).includes(compKey(q))).concat(match(q))), has: n => Sup.has(edit.draft.meatBrand, n), text: companyText, toggle, add: q => { enter(q); } }),
   }));
 }
@@ -1186,7 +1205,9 @@ function originField(d, k, group, quick) {
   const enter = q => { const c = Countries.find(q) || (match(q).length === 1 ? { ar: match(q)[0] } : null); if (!c) { toast('اختر البلد من القائمة'); return; } if (now().includes(c.ar)) { edit.country = ''; draw(); } else toggle(c.ar); };
   return group(k === 'chickenOrigin' ? 'منشأ الدجاج' : 'منشأ اللحم', true, cardBox({
     id: k, typed: 'country', label: k === 'chickenOrigin' ? 'بلد منشأ الدجاج' : 'بلد منشأ اللحم', hint: 'ابحث عن بلد', more: 'أضف بلدًا آخر',
-    cards: () => now().map(n => [n, Countries.display(n)]), remove: toggle, enter, blur: () => { edit.country = ''; },
+    cards: () => now().map(n => [n, Countries.display(n)]), remove: toggle, enter,
+    // A country typed in full counts when the box is left.
+    blur: () => { const c = Countries.find(edit.country); edit.country = ''; if (!c || now().includes(c.ar)) return false; edit.draft = { ...edit.draft, [k]: Countries.toggle(edit.draft[k], c.ar) }; return true; },
     suggest: q => (q ? match(q) : quick).filter(n => !now().includes(n)).slice(0, 8).map(n => [Countries.display(n), () => toggle(n)]),
     all: () => pickDialog({ title: 'كل البلدان', names: match, has: n => now().includes(n), text: n => Countries.display(n), toggle }),
   }), now().length ? null : h('span', { class: 'mute small' }, 'بلد إنتاج الدجاج أو اللحم نفسه، لا بلد التصنيع أو التوزيع.'));
