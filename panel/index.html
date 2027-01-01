@@ -472,12 +472,41 @@ function placeKey(name) {
   for (let i = 0; i < 2; i++) s = s.replace(/^(مطعم|مطاعم|كافيه|كافي|كوفي|مقهى|مقهي|بوفيه|مخبز|restaurants?|cafe|café|coffee|kitchen|مطبخ)\s+|\s+(restaurants?|cafe|café|coffee)$/g, '').trim();
   return s.replace(/ /g, '');
 }
+// Listed under another spelling: the same rules as the app (PlaceMatcher) and Code.gs (listedNearby).
+const GENERIC_KEYS = new Set(['برجر', 'شاورما', 'بروستد', 'مشويات', 'مندي', 'بيتزا', 'فلافل', 'فول', 'كباب', 'دجاج', 'بخاري',
+  'مضغوط', 'حلويات', 'عصير', 'عصائر', 'قهوه', 'شاي', 'كرك', 'سندويتشات', 'ساندويتش', 'معجنات', 'فطاير', 'فطائر',
+  'burger', 'shawarma', 'pizza', 'broast', 'grill', 'grills', 'coffee', 'tea', 'juice', 'bakery', 'sandwich', 'sandwiches']);
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur.push(Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function looseSameName(a, b) {
+  if (a.length < 4 || b.length < 4 || GENERIC_KEYS.has(a) || GENERIC_KEYS.has(b)) return false;
+  const x = a.replace(/^ال/, ''), y = b.replace(/^ال/, ''), longer = Math.max(x.length, y.length);
+  if (x === y || ((x.includes(y) || y.includes(x)) && Math.min(x.length, y.length) >= 3)) return true;
+  return longer >= 5 && editDistance(x, y) <= (longer >= 9 ? 2 : 1);
+}
+function listedNearby(listed, keys, at) {
+  const plain = k => k.replace(/^(كافتيريا|كافيتريا|كافتريا|بوفيه|بوفيهات|cafeteria|buffet)/, '');
+  return listed.some(r => !r.points.length
+    ? keys.some(a => r.keys.some(b => Math.min(a.length, b.length) >= 9 && editDistance(a, b) <= 1))
+    : r.points.some(p => metres(p, at) <= 150) && keys.some(a => r.keys.some(b => looseSameName(plain(a), plain(b)))));
+}
 function mapMissing(all, places) {
   const have = new Set(all.flatMap(r => [placeKey(r.name), placeKey(r.nameEn)])), seen = new Set();
-  const listed = k => k.length >= 2 && have.has(k);
-  return places.filter(p => {
+  const keysOf = p => [placeKey(p.n), placeKey(p.e)].filter(k => k.length >= 2);
+  const left = places.filter(p => !keysOf(p).some(k => have.has(k)));
+  if (!left.length) return [];
+  const listed = all.map(r => ({ keys: [placeKey(r.name), placeKey(r.nameEn)].filter(Boolean), points: branchesOf(r).locations }));
+  const respelt = new Set(left.filter(p => listedNearby(listed, keysOf(p), p)).flatMap(keysOf));
+  return left.filter(p => {
     const k = placeKey(p.n || p.e);
-    return !listed(placeKey(p.n)) && !listed(placeKey(p.e)) && !seen.has(k) && seen.add(k);
+    return !keysOf(p).some(x => respelt.has(x)) && !seen.has(k) && seen.add(k);
   }).sort((a, b) => (a.k !== TYPES[0]) - (b.k !== TYPES[0]) || (a.n || a.e).localeCompare(b.n || b.e, 'ar'));
 }
 function categoriesFor(type, all) {
